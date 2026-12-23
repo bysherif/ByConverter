@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ByConverter WiX Toolset v4 Windows MSI Kurulum Tanimi -->
+<!-- Gelistirici: MUHAMMED SERIF OZBAYSAR -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="ByConverter"
+    Manufacturer="MUHAMMED SERIF OZBAYSAR"
+    Version="1.0.0.0"
+    UpgradeCode="8D6B4F9A-74C2-4B7E-9A55-1234567890AB"
+    Language="1055"
+    Codepage="1254"
+    Scope="perUser"
+    Compressed="yes">
+
+    <MajorUpgrade DowngradeErrorMessage="Daha yeni bir ByConverter surumu zaten kurulu." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="ByConverterIcon.ico" SourceFile="desktop\byconverter.ico" />
+    <Property Id="ARPPRODUCTICON" Value="ByConverterIcon.ico" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsLocal" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="ByConverter" />
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ApplicationProgramsFolder" Name="ByConverter" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="3F2C4C11-9D3E-4A92-B7E2-111122223333">
+        <File Id="ByConverterExe" Source="dist_win\ByConverter.exe" KeyPath="yes" />
+      </Component>
+      <Component Id="InstallMarker" Guid="7C9E1B33-2D5A-4E11-9F44-222233334444">
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\ByConverter"
+          Name="installed"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+        <RemoveFolder Id="CleanInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+      </Component>
+    </ComponentGroup>
+
+    <ComponentGroup Id="ShortcutComponents">
+      <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="8E1F2A44-3C6B-4D22-8A55-333344445555">
+        <Shortcut
+          Id="ApplicationStartMenuShortcut"
+          Name="ByConverter"
+          Description="ByConverter - Profesyonel Medya ve Dosya Donusturucu"
+          Target="[INSTALLFOLDER]ByConverter.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="ByConverterIcon.ico" />
+        <RemoveFolder Id="CleanProgramsFolder" Directory="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\ByConverter"
+          Name="startMenuShortcut"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+
+      <Component Id="DesktopShortcut" Directory="DesktopFolder" Guid="9F2A3B55-4D7C-4E33-9B66-444455556666">
+        <Shortcut
+          Id="ApplicationDesktopShortcut"
+          Name="ByConverter"
+          Description="ByConverter - Profesyonel Medya ve Dosya Donusturucu"
+          Target="[INSTALLFOLDER]ByConverter.exe"
+          WorkingDirectory="INSTALLFOLDER"
+          Icon="ByConverterIcon.ico" />
+        <RegistryValue
+          Root="HKCU"
+          Key="Software\ByConverter"
+          Name="desktopShortcut"
+          Type="integer"
+          Value="1"
+          KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+
+    <Feature Id="ProductFeature" Title="ByConverter" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentGroupRef Id="ShortcutComponents" />
+    </Feature>
+  </Package>
+</Wix>

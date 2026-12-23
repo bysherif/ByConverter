@@ -1,0 +1,6 @@
+{
+  "name": "ByConverter",
+  "description": "Profesyonel medya, görsel, ses, PDF ve arşiv dönüştürme merkezi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

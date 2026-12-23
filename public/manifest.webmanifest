@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "ByConverter — Profesyonel Medya ve Dosya Dönüştürücü",
+  "short_name": "ByConverter",
+  "description": "Video, ses, görsel, PDF küçültme, Word↔PDF, arşiv ve medya araçlarını yerel olarak sunan dönüştürme merkezi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0B1120",
+  "background_color": "#0B1120",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./src/assets/images/byconverter_app_icon_1797949261412.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

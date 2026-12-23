@@ -1,0 +1,61 @@
+name: Build Windows EXE & MSI
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app (dist/)
+        run: npm run build
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller, pywebview, Pillow
+        run: pip install pyinstaller pywebview pillow
+
+      - name: Generate Windows ICO icon
+        shell: pwsh
+        run: |
+          python -c "from PIL import Image; img = Image.open('src/assets/images/byconverter_app_icon_1797949261412.jpg').convert('RGBA'); img.save('desktop/byconverter.ico', sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+
+      - name: Build standalone ByConverter.exe
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name ByConverter --icon desktop/byconverter.ico --add-data "dist;dist" --hidden-import webview --distpath dist_win desktop/ByConverter_Launcher.py
+
+      - name: Install WiX Toolset v4
+        run: dotnet tool install --global wix --version 4.*
+
+      - name: Build ByConverter-Setup-x64.msi
+        shell: pwsh
+        run: |
+          wix build desktop/ByConverter.wxs -arch x64 -o dist_win/ByConverter-Setup-x64.msi
+
+      - name: Upload Windows EXE & MSI artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ByConverter-Windows-EXE-MSI
+          path: |
+            dist_win/ByConverter.exe
+            dist_win/ByConverter-Setup-x64.msi
+          retention-days: 90
